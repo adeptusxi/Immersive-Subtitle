@@ -16,5 +16,5 @@ MonoBehaviour:
   displayName: Roboto
   color: {r: 0.11792451, g: 0.6155344, b: 1, a: 1}
   speechRate: 0.8
-  voice: {fileID: 11400000, guid: 90aa794e1868e4f4498a028f8a7b174a, type: 2}
+  voice: {fileID: 11400000, guid: c1ba693ddbbb24829a60d46efbfc0f3f, type: 2}
   icon: {fileID: 21300000, guid: d30cc1313a0ac4b1590a45d5eebad75b, type: 3}

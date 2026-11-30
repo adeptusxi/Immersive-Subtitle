@@ -16,5 +16,5 @@ MonoBehaviour:
   displayName: Arial
   color: {r: 0.8962264, g: 0.26633143, b: 0.5116591, a: 1}
   speechRate: 0.8
-  voice: {fileID: 11400000, guid: 90aa794e1868e4f4498a028f8a7b174a, type: 2}
+  voice: {fileID: 11400000, guid: 7e9d9e5e2b84f469f9713a1171864ffb, type: 2}
   icon: {fileID: 21300000, guid: ba4ef86ea4afe410f813800e75f2ed6d, type: 3}
