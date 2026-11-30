@@ -17,9 +17,11 @@ namespace ImmersiveSubtitles.Settings
         [SerializeField] private ButtonUI presentationTabButton;
         [SerializeField] private ButtonUI textTabButton;
         [SerializeField] private ButtonUI otherTabButton;
+        [SerializeField] private ButtonUI creditsTabButton;
         [SerializeField] private GameObject presentationTab;
         [SerializeField] private GameObject textTab;
         [SerializeField] private GameObject otherTab;
+        [SerializeField] private GameObject creditsTab;
 
         [Header("Presentation Tab")]
         [SerializeField] private MultipleChoiceUI subtitleMode;
@@ -61,6 +63,7 @@ namespace ImmersiveSubtitles.Settings
             presentationTabButton.Clicked += () => SelectTab(presentationTab);
             textTabButton.Clicked += () => SelectTab(textTab);
             otherTabButton.Clicked += () => SelectTab(otherTab);
+            creditsTabButton.Clicked += () => SelectTab(creditsTab);
             resetButton.Clicked += SubtitleRuntime.Preferences.Reset;
         }
         
@@ -125,9 +128,11 @@ namespace ImmersiveSubtitles.Settings
             presentationTab.SetActive(tab == presentationTab);
             textTab.SetActive(tab == textTab);
             otherTab.SetActive(tab == otherTab);
+            creditsTab.SetActive(tab == creditsTab);
             presentationTabButton.SetSelected(tab == presentationTab);
             textTabButton.SetSelected(tab == textTab);
             otherTabButton.SetSelected(tab == otherTab);
+            creditsTabButton.SetSelected(tab == creditsTab);
         }
     }
 }
