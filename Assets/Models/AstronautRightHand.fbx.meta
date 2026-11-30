@@ -8,32 +8,32 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: 01 _ Suit - warm white woven fabric.005
-    second: {fileID: 2100000, guid: 4cf7baecf1de54bd0af8e3330389f3ac, type: 2}
+    second: {fileID: 2100000, guid: 605f36060814b42adba6caf0943a72d9, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: 03 _ Safety orange.005
-    second: {fileID: 2100000, guid: 22286030cd16747fb832f455fee9afc3, type: 2}
+    second: {fileID: 2100000, guid: f80e47ea774b44c3da8bb254b96ffcf9, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: 04 _ Rubber - charcoal.005
-    second: {fileID: 2100000, guid: e38218ac77ecb4d399aecc9a155fc14f, type: 2}
+    second: {fileID: 2100000, guid: dfc827825396f4690b48a974575a4d03, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: 06 _ Hardware - brushed silver.005
-    second: {fileID: 2100000, guid: 3910f565a923345f0a5c258a3944aeca, type: 2}
+    second: {fileID: 2100000, guid: 43f38d4cecc434109abf55d7ec9af50b, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: 08 _ Displays - smoked blue glass.005
-    second: {fileID: 2100000, guid: 9c205a086ef324bb1bd5d35a7675c330, type: 2}
+    second: {fileID: 2100000, guid: f0f053d62af9f499a824307f6383cf10, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: 13 _ Gunmetal fittings.005
-    second: {fileID: 2100000, guid: 3b459a67e60684783beff043a5f89cdf, type: 2}
+    second: {fileID: 2100000, guid: dfe90da137e3c41228b4290435f69c0c, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
