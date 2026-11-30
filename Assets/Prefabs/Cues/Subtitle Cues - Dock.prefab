@@ -1181,7 +1181,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  hideDelay: 0.5
+  hideDelay: 0.15
   sizeByAngle: 1
   maxAngleScale: 1
   minAngleScale: 0.5
@@ -1671,8 +1671,8 @@ RectTransform:
   - {fileID: 1436808717700630846}
   - {fileID: 583929650799390245}
   - {fileID: 3879232706470472418}
-  - {fileID: 7725089792539262093}
   - {fileID: 5023757335225230439}
+  - {fileID: 7725089792539262093}
   m_Father: {fileID: 3412091183287795503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}

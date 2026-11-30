@@ -11,7 +11,7 @@ namespace ImmersiveSubtitles.Presentation
     {
         [Header("Layout")]
         [SerializeField] private TMP_Text body;
-        [SerializeField, Min(1f)] private float maxTextWidth = 1600f;
+        [SerializeField, Min(0.1f)] private float maxLineEms = 12f;
         [SerializeField] private Vector2 padding = new(40f, 20f);
         [SerializeField, Min(1f)] private float ellipseFit = 1.41421356f; // sqrt(2) puts corners exactly on the oval
         [SerializeField] private Vector2 minSize;
@@ -73,8 +73,9 @@ namespace ImmersiveSubtitles.Presentation
             lastFont = body.font;
             layoutDirty = false;
             
-            Vector2 preferred = body.GetPreferredValues(body.text, maxTextWidth, Mathf.Infinity);
-            Vector2 textSize = new(Mathf.Min(preferred.x, maxTextWidth) + 1f, preferred.y);
+            float maxWidth = body.fontSize * maxLineEms;
+            Vector2 preferred = body.GetPreferredValues(body.text, maxWidth, Mathf.Infinity);
+            Vector2 textSize = new(Mathf.Min(preferred.x, maxWidth) + 1f, preferred.y);
             body.rectTransform.sizeDelta = textSize;
             ((RectTransform)transform).sizeDelta = Vector2.Max(minSize, (textSize + 2f * padding) * ellipseFit);
         }

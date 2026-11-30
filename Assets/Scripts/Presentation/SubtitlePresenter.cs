@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using ImmersiveSubtitles.Core;
 using UnityEngine;
@@ -26,8 +27,11 @@ namespace ImmersiveSubtitles.Presentation
         private readonly TextStylePreferences resolvedStyle = new();
         private Quaternion authoredRotation;
 
+        public event Action<TextStylePreferences> StyleApplied;
+
         public static IReadOnlyList<SubtitlePresenter> Enabled => enabledPresenters;
         public PresentationMode Mode => mode;
+        public TextStylePreferences CurrentTextStyle => TextStyle(SubtitleRuntime.Preferences.Current);
         public abstract bool Covers(SpeakerProfile speaker);
 
         protected Image Background => background;
@@ -114,6 +118,7 @@ namespace ImmersiveSubtitles.Presentation
         {
             SubtitlePreferences preferences = SubtitleRuntime.Preferences.Current;
             ApplyStyle(preferences);
+            StyleApplied?.Invoke(TextStyle(preferences));
 
             if (!FacePlayer(preferences))
             {
