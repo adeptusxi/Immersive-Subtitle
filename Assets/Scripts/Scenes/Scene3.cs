@@ -23,6 +23,7 @@ namespace ImmersiveSubtitles.Scenes
         [SerializeField] private GameObject spaceshipNotice;
         [SerializeField] private float objectRevealDuration = 0.5f;
         [SerializeField] private float noticeDelaySeconds = 3f;
+        [SerializeField] private AudioSource spaceshipAudio;
 
         private const string SawLargeRockId = "saw_large_rock";
         private const string SawSpaceshipId = "saw_spaceship";
@@ -30,9 +31,17 @@ namespace ImmersiveSubtitles.Scenes
         private float moveTimeoutSeconds = 20;
         private Vector3 largeRockScale;
         private Vector3 spaceshipScale;
+        private float spaceshipVolume;
 
         private void Awake()
         {
+            if (spaceshipAudio != null)
+            {
+                LoopingAudio.ConfigureSpatial(spaceshipAudio);
+                spaceshipAudio.loop = false;
+                spaceshipVolume = spaceshipAudio.volume;
+            }
+
             if (largeRock != null)
             {
                 largeRockScale = largeRock.transform.localScale;
@@ -89,6 +98,8 @@ namespace ImmersiveSubtitles.Scenes
                     break;
             }
         }
+        
+        #region Story Hooks
 
         private void OnAliensWalkAway()
         {
@@ -164,13 +175,14 @@ namespace ImmersiveSubtitles.Scenes
 
         private void OnShowSpaceship()
         {
-            Reveal(spaceship, spaceshipScale);
+            Reveal(spaceship, spaceshipScale, () => StartCoroutine(PlaySpaceshipSound()));
             StartCoroutine(WatchUntilSeen(spaceship.transform, spaceshipNotice, SawSpaceshipId));
         }
 
         private void OnStoryRestarted()
         {
             StopAllCoroutines();
+            PlaySpaceshipSound();
             HideObjects();
 
             runner.Runner.SetVariable(SawLargeRockId, false);
@@ -181,6 +193,10 @@ namespace ImmersiveSubtitles.Scenes
                 alien.ResetToHome();
             }
         }
+        
+        #endregion 
+        
+        #region Story Objects
 
         private void HideObjects()
         {
@@ -209,17 +225,17 @@ namespace ImmersiveSubtitles.Scenes
             notice.SetActive(false);
         }
 
-        private void Reveal(GameObject target, Vector3 authoredScale)
+        private void Reveal(GameObject target, Vector3 authoredScale, Action onRevealed = null)
         {
             if (target == null || target.activeSelf)
             {
                 return;
             }
 
-            StartCoroutine(ScaleIn(target.transform, authoredScale));
+            StartCoroutine(ScaleIn(target.transform, authoredScale, onRevealed));
         }
 
-        private IEnumerator ScaleIn(Transform target, Vector3 authoredScale)
+        private IEnumerator ScaleIn(Transform target, Vector3 authoredScale, Action onRevealed = null)
         {
             double startedAt = NarrativeClock.Instance.Now;
             float progress = 0;
@@ -236,6 +252,8 @@ namespace ImmersiveSubtitles.Scenes
                     : 1;
                 target.localScale = authoredScale * Mathf.SmoothStep(0, 1, progress);
             }
+
+            onRevealed?.Invoke();
         }
         
         private IEnumerator WatchUntilSeen(Transform target, GameObject notice, string eventId)
@@ -257,6 +275,58 @@ namespace ImmersiveSubtitles.Scenes
             GameEvents.Raise(eventId);
             HideNotice(notice);
         }
+        
+        #endregion
+        
+        #region Audio 
+        
+        private IEnumerator PlaySpaceshipSound()
+        {
+            if (spaceshipAudio == null || spaceshipAudio.clip == null)
+            {
+                yield break;
+            }
+
+            yield return PlayClip(spaceshipAudio, false);
+            yield return PlayClip(spaceshipAudio, true);
+            
+            spaceshipAudio.Stop();
+            spaceshipAudio.volume = spaceshipVolume;
+        }
+        
+        private IEnumerator PlayClip(AudioSource source, bool fade)
+        {
+            source.volume = spaceshipVolume;
+            source.Play();
+
+            while (true)
+            {
+                yield return null;
+
+                if (NarrativeClock.Instance.IsPaused)
+                {
+                    if (source.isPlaying)
+                    {
+                        source.Pause();
+                    }
+
+                    continue;
+                }
+
+                source.UnPause();
+                if (!source.isPlaying)
+                {
+                    yield break;
+                }
+
+                if (fade)
+                {
+                    source.volume = spaceshipVolume * (1f - source.time / source.clip.length);
+                }
+            }
+        }
+        
+        #endregion 
 
         private IEnumerator WaitForWalk(List<AlienSpeaker> aliens, Action onComplete)
         {
