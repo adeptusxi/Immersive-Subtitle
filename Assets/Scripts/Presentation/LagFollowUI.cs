@@ -1,6 +1,5 @@
 using ImmersiveSubtitles.Core;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 namespace ImmersiveSubtitles.Presentation
 {
@@ -19,7 +18,7 @@ namespace ImmersiveSubtitles.Presentation
         private Vector3 worldPosition;
         private Quaternion worldRotation;
         private bool following;
-        
+
         private Vector3 snapshotPosition;
         private Vector3 targetOffset;
         private Quaternion targetRotation;
@@ -33,23 +32,42 @@ namespace ImmersiveSubtitles.Presentation
             authoredLocalRotation = transform.localRotation;
         }
 
+        // hierarchy changes are not allowed during activation, so the parent is synced in LateUpdate
         private void OnEnable()
         {
-            ResetToAuthored();
-            RenderPipelineManager.beginCameraRendering += HandleBeginCameraRendering;
-        }
-
-        private void OnDisable()
-        {
-            RenderPipelineManager.beginCameraRendering -= HandleBeginCameraRendering;
+            following = false;
+            if (IsOn)
+            {
+                worldPosition = anchor.position + YawFrame() * authoredLocalPosition;
+                worldRotation = YawFrame() * authoredLocalRotation;
+                transform.SetPositionAndRotation(worldPosition, worldRotation);
+            }
+            else
+            {
+                transform.SetLocalPositionAndRotation(authoredLocalPosition, authoredLocalRotation);
+            }
         }
 
         private void LateUpdate()
         {
             if (!IsOn)
             {
-                ResetToAuthored();
+                // plain head-lock: back under the anchor at the authored local pose
+                if (transform.parent != anchor)
+                {
+                    transform.SetParent(anchor, false);
+                }
+                transform.SetLocalPositionAndRotation(authoredLocalPosition, authoredLocalRotation);
+                worldPosition = transform.position;
+                worldRotation = transform.rotation;
+                following = false;
                 return;
+            }
+
+            // world-fixed: detached, so head tracking never drags it along
+            if (transform.parent != null)
+            {
+                transform.SetParent(null, true);
             }
 
             Transform head = Player.Instance.Head;
@@ -57,8 +75,8 @@ namespace ImmersiveSubtitles.Presentation
             {
                 following = true;
                 snapshotPosition = anchor.position;
-                targetOffset = anchor.rotation * authoredLocalPosition;
-                targetRotation = anchor.rotation * authoredLocalRotation;
+                targetOffset = YawFrame() * authoredLocalPosition;
+                targetRotation = YawFrame() * authoredLocalRotation;
             }
 
             if (following)
@@ -76,26 +94,16 @@ namespace ImmersiveSubtitles.Presentation
             transform.SetPositionAndRotation(worldPosition, worldRotation);
         }
 
-        private void ResetToAuthored()
+        // the anchor's heading only (no pitch or roll), so the UI stays upright
+        private Quaternion YawFrame()
         {
-            transform.SetLocalPositionAndRotation(authoredLocalPosition, authoredLocalRotation);
-            worldPosition = transform.position;
-            worldRotation = transform.rotation;
-            following = false;
+            return Quaternion.Euler(0f, anchor.eulerAngles.y, 0f);
         }
 
         // angle between player forward and the center of the visible area. 0 while looking straight at it
         private float LookAwayDegrees(Transform head)
         {
             return Vector3.Angle(head.forward, visibleArea.position - head.position);
-        }
-
-        private void HandleBeginCameraRendering(ScriptableRenderContext context, Camera camera)
-        {
-            if (IsOn)
-            {
-                transform.SetPositionAndRotation(worldPosition, worldRotation);
-            }
         }
     }
 }
