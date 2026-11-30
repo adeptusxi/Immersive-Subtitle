@@ -8,9 +8,9 @@ namespace ImmersiveSubtitles.Presentation
     public sealed class LagFollowUI : MonoBehaviour
     {
         [SerializeField] private RectTransform visibleArea;
-        [SerializeField] private float thresholdDegrees = 15f;
-        [SerializeField] private float followSpeed = 4f;
-        
+        [SerializeField] private float thresholdDegrees = 90f;
+        [SerializeField] private float followSpeed = 3f;
+
         private const float ArriveDegrees = 1f;
 
         private Transform anchor;
@@ -19,6 +19,10 @@ namespace ImmersiveSubtitles.Presentation
         private Vector3 worldPosition;
         private Quaternion worldRotation;
         private bool following;
+        
+        private Vector3 snapshotPosition;
+        private Vector3 targetOffset;
+        private Quaternion targetRotation;
 
         private static bool IsOn => SubtitleRuntime.Preferences.Current.lagFollow;
 
@@ -52,16 +56,18 @@ namespace ImmersiveSubtitles.Presentation
             if (!following && LookAwayDegrees(head) > thresholdDegrees)
             {
                 following = true;
+                snapshotPosition = anchor.position;
+                targetOffset = anchor.rotation * authoredLocalPosition;
+                targetRotation = anchor.rotation * authoredLocalRotation;
             }
 
             if (following)
             {
                 float t = 1f - Mathf.Exp(-followSpeed * Time.unscaledDeltaTime);
-                Vector3 localPosition = Vector3.Slerp(anchor.InverseTransformPoint(worldPosition), authoredLocalPosition, t);
-                Quaternion localRotation = Quaternion.Slerp(Quaternion.Inverse(anchor.rotation) * worldRotation, authoredLocalRotation, t);
-                worldPosition = anchor.TransformPoint(localPosition);
-                worldRotation = anchor.rotation * localRotation;
-                if (Vector3.Angle(localPosition, authoredLocalPosition) < ArriveDegrees)
+                Vector3 offset = Vector3.Slerp(worldPosition - snapshotPosition, targetOffset, t);
+                worldPosition = snapshotPosition + offset;
+                worldRotation = Quaternion.Slerp(worldRotation, targetRotation, t);
+                if (Vector3.Angle(offset, targetOffset) < ArriveDegrees)
                 {
                     following = false;
                 }
@@ -78,25 +84,12 @@ namespace ImmersiveSubtitles.Presentation
             following = false;
         }
 
-        // angle between player forward and nearest point on the visible area. 0 while looking at visible area 
+        // angle between player forward and the center of the visible area. 0 while looking straight at it
         private float LookAwayDegrees(Transform head)
         {
-            Ray gaze = new Ray(head.position, head.forward);
-            Plane plane = new Plane(visibleArea.forward, visibleArea.position);
-            if (!plane.Raycast(gaze, out float enter))
-            {
-                return 180f;
-            }
-
-            Vector3 local = visibleArea.InverseTransformPoint(gaze.GetPoint(enter));
-            Rect rect = visibleArea.rect;
-            Vector3 nearest = visibleArea.TransformPoint(new Vector3(
-                Mathf.Clamp(local.x, rect.xMin, rect.xMax),
-                Mathf.Clamp(local.y, rect.yMin, rect.yMax),
-                0f));
-            return Vector3.Angle(head.forward, nearest - head.position);
+            return Vector3.Angle(head.forward, visibleArea.position - head.position);
         }
-        
+
         private void HandleBeginCameraRendering(ScriptableRenderContext context, Camera camera)
         {
             if (IsOn)

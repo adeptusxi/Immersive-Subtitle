@@ -106,8 +106,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ImmersiveSubtitles.Presentation.LagFollowUI
   visibleArea: {fileID: 3740248807086877332}
-  thresholdDegrees: 10
-  followSpeed: 6
+  thresholdDegrees: 90
+  followSpeed: 3
 --- !u!1 &1217866058820709576
 GameObject:
   m_ObjectHideFlags: 0
