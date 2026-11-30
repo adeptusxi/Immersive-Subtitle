@@ -30,15 +30,15 @@ Come over and meet my new friend! #speaker:Alien1
 
 + [Hi everyone!] 
     //emotion ~ awe, surprise
-    <joy>WOW! You are so cool!</joy> #speaker:Alien5
+    <joy>WOW!</joy> You are so cool! #speaker:Alien5
     -> p1
 + [Ew, you guys are kinda ugly...] 
     //emotion ~ anger
-    <anger>What are you talking about!?</anger> #speaker:Alien5
+    What are you <anger>talking about!?</anger> #speaker:Alien5
     -> p1
 + [You guys are so cute I can eat you] 
     //emotion ~ fear
-    <fear>Eek! Don't eat us! Please!</fear> #speaker:Alien5
+    <fear>Eek!</fear> Don't eat us! <fear>Please!</fear> #speaker:Alien5
     -> p1
     
 === p1 ===
@@ -61,7 +61,7 @@ We can't hear you! #volume:2 #size:2.5
 
 I don't see anything here!#speaker:Alien2 #volume:2 #size:2.5
 
-Whaat? Say it again! #speaker:Alien5 #volume:3 #size:3
+Whaaat? Say it again! #speaker:Alien5 #volume:3 #size:3
 
 //emotion ~ anger, annoyed
 Ugh, you guys#speaker:Alien2 #volume:3 #size:3.5
@@ -91,29 +91,41 @@ Everyone look up! #speaker:Alien4
 ~ wait_seconds(4)
 
 //emotion ~ depressed
-<sadness>No, that's just a large rock.</sadness> #speaker:Alien2
+<sadness>No,</sadness> that's just a large rock. #speaker:Alien2
 
 //emotion ~ sadness, hopelessness
 <fear>We're never going to find the ship...</fear> #speaker:Alien3
 
 //emotion ~ eager, happy
-<joy>Why don’t we use echolocation?</joy> #speaker:Alien4
+<joy>Wait!</joy> Why don’t we use echolocation? #speaker:Alien4
 
 //use the soundwave effect
 ~ event("play_soundwave_vfx")
-~ event("show_spaceship")
 ~ wait_seconds(3)
 
+
 I think I’m hearing something. #speaker:Alien5
+
+~ event("show_spaceship")
+
+Is that it up there? #speaker:Alien4 #async
+
 { not saw_spaceship:
     ~ wait_for("saw_spaceship")
 }
 
 ~ wait_seconds(4)
 
-Yea, maybe a 30 minute walk? #speaker:Alien1 #async
++ [That's it!] 
+    -> found
++ [Yep!] 
+    -> found
++ [No way!] 
+    -> found
 
-Haha, glad we could help! #speaker:Alien2 #async
+=== found ===
+
+<joy>We found it!</joy> #speaker:Alien1 #async
 
 + [Bye everyone!] 
     -> outro
@@ -128,11 +140,33 @@ Haha, glad we could help! #speaker:Alien2 #async
 
 ~ wait_seconds(2)
 
-See you around! #speaker:Alien1 #async 
+See you around! #speaker:Alien3 #async 
 
 ~ wait_seconds(10)
 
 -> replay
+
+=== emotions_demo ===
+
+how is everyone feeling today? #speaker:alien1
+
+~ wait_seconds(0.5)
+
+i'm feeling <joy>so happy</joy> today! #speaker:alien2
+
+~ wait_seconds(0.5)
+
+i'm feeling <sadness>a little sad</sadness> #speaker:alien3
+
+~ wait_seconds(0.5)
+
+i'm feeling <anger>really angry</anger> #speaker:alien4
+
+~ wait_seconds(0.5)
+
+and i'm feeling <fear>very scared</fear> #speaker:alien5
+
+-> intro
 
 === function wait_for(eventId) ===
 ~ return
