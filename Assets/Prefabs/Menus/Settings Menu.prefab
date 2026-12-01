@@ -2013,7 +2013,7 @@ MonoBehaviour:
     entranceStyle: 2
     keepTextDuringGaps: 1
     facePlayer: 1
-    lagFollow: 0
+    lagFollow: 1
     sizeMode: 0
     speechCueMode: 7
     text:
@@ -2024,6 +2024,7 @@ MonoBehaviour:
       backgroundColor: {r: 0, g: 0, b: 0, a: 1}
       backgroundOpacity: 0.8
   resetButton: {fileID: 8219700963498610050}
+  closeButton: {fileID: 0}
   presentationTabButton: {fileID: 4354704063882057082}
   textTabButton: {fileID: 2172351262765183879}
   otherTabButton: {fileID: 8156673440537555983}

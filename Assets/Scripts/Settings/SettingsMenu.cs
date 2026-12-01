@@ -12,6 +12,7 @@ namespace ImmersiveSubtitles.Settings
         [SerializeField] private GameObject canvasRoot;
         [SerializeField] private SubtitlePreferences defaults = new();
         [SerializeField] private ButtonUI resetButton;
+        [SerializeField] private ButtonUI closeButton;
 
         [Header("Tabs")]
         [SerializeField] private ButtonUI presentationTabButton;
@@ -36,7 +37,7 @@ namespace ImmersiveSubtitles.Settings
         [SerializeField] private SwatchUI backgroundColor;
         [SerializeField] private StepperUI backgroundOpacity;
         [SerializeField] private ToggleUI colorTextBySpeaker;
-        
+
         [Header("Other Tab")]
         [SerializeField] private ToggleUI keepTextDuringGaps;
         [SerializeField] private MultipleChoiceUI entranceStyle;
@@ -50,23 +51,63 @@ namespace ImmersiveSubtitles.Settings
         {
             SubtitleRuntime.Preferences.SetDefaults(defaults);
 
-            subtitleMode.Bind(p => (int)p.mode, (p, v) => p.mode = (PresentationMode)v);
-            indicatorMode.Bind(p => (int)p.speechCueMode, (p, v) => p.speechCueMode = (SpeechCueMode)v);
-            keepTextDuringGaps.Bind(p => p.keepTextDuringGaps, (p, v) => p.keepTextDuringGaps = v);
-            entranceStyle.Bind(p => (int)p.entranceStyle, (p, v) => p.entranceStyle = (EntranceStyle)v);
-            facePlayer.Bind(p => p.facePlayer, (p, v) => p.facePlayer = v);
-            sizeMode.Bind(p => (int)p.sizeMode, (p, v) => p.sizeMode = (SubtitleSizeMode)v);
-            lagFollow.Bind(p => p.lagFollow, (p, v) => p.lagFollow = v);
+            if (subtitleMode != null)
+            {
+                subtitleMode.Bind(p => (int)p.mode, (p, v) => p.mode = (PresentationMode)v);
+            }
+            if (indicatorMode != null)
+            {
+                indicatorMode.Bind(p => (int)p.speechCueMode, (p, v) => p.speechCueMode = (SpeechCueMode)v);
+            }
+            if (keepTextDuringGaps != null)
+            {
+                keepTextDuringGaps.Bind(p => p.keepTextDuringGaps, (p, v) => p.keepTextDuringGaps = v);
+            }
+            if (entranceStyle != null)
+            {
+                entranceStyle.Bind(p => (int)p.entranceStyle, (p, v) => p.entranceStyle = (EntranceStyle)v);
+            }
+            if (facePlayer != null)
+            {
+                facePlayer.Bind(p => p.facePlayer, (p, v) => p.facePlayer = v);
+            }
+            if (sizeMode != null)
+            {
+                sizeMode.Bind(p => (int)p.sizeMode, (p, v) => p.sizeMode = (SubtitleSizeMode)v);
+            }
+            if (lagFollow != null)
+            {
+                lagFollow.Bind(p => p.lagFollow, (p, v) => p.lagFollow = v);
+            }
 
             BindTextTab();
 
-            presentationTabButton.Clicked += () => SelectTab(presentationTab);
-            textTabButton.Clicked += () => SelectTab(textTab);
-            otherTabButton.Clicked += () => SelectTab(otherTab);
-            creditsTabButton.Clicked += () => SelectTab(creditsTab);
-            resetButton.Clicked += SubtitleRuntime.Preferences.Reset;
+            if (presentationTabButton != null)
+            {
+                presentationTabButton.Clicked += () => SelectTab(presentationTab);
+            }
+            if (textTabButton != null)
+            {
+                textTabButton.Clicked += () => SelectTab(textTab);
+            }
+            if (otherTabButton != null)
+            {
+                otherTabButton.Clicked += () => SelectTab(otherTab);
+            }
+            if (creditsTabButton != null)
+            {
+                creditsTabButton.Clicked += () => SelectTab(creditsTab);
+            }
+            if (resetButton != null)
+            {
+                resetButton.Clicked += SubtitleRuntime.Preferences.Reset;
+            }
+            if (closeButton != null)
+            {
+                closeButton.Clicked += Close;
+            }
         }
-        
+
         private void Start()
         {
             SelectTab(presentationTab);
@@ -109,30 +150,45 @@ namespace ImmersiveSubtitles.Settings
 
         private void BindTextTab()
         {
-            for (int i = 0; i < font.Options.Count; i++)
+            if (font != null)
             {
-                TMP_FontAsset asset = fonts.fonts[i];
-                font.Options[i].SetLabel(asset.faceInfo.familyName, asset);
+                for (int i = 0; i < font.Options.Count; i++)
+                {
+                    TMP_FontAsset asset = fonts.fonts[i];
+                    font.Options[i].SetLabel(asset.faceInfo.familyName, asset);
+                }
+                font.Bind(p => fonts.fonts.IndexOf(p.text.font != null ? p.text.font : TMP_Settings.defaultFontAsset), (p, v) => p.text.font = fonts.fonts[v]);
             }
-            font.Bind(p => fonts.fonts.IndexOf(p.text.font != null ? p.text.font : TMP_Settings.defaultFontAsset), (p, v) => p.text.font = fonts.fonts[v]);
 
             size.Bind(p => p.text.sizeDegrees, (p, v) => p.text.sizeDegrees = v, 0.5f, 3f, 0.1f);
             textColor.Bind(palette, p => p.text.textColor, (p, v) => p.text.textColor = v);
             backgroundColor.Bind(palette, p => p.text.backgroundColor, (p, v) => p.text.backgroundColor = v);
             backgroundOpacity.Bind(p => p.text.backgroundOpacity, (p, v) => p.text.backgroundOpacity = v, 0f, 1f, 0.1f);
-            colorTextBySpeaker.Bind(p => p.text.colorTextBySpeaker, (p, v) => p.text.colorTextBySpeaker = v);
+            if (colorTextBySpeaker != null)
+            {
+                colorTextBySpeaker.Bind(p => p.text.colorTextBySpeaker, (p, v) => p.text.colorTextBySpeaker = v);
+            }
         }
 
         private void SelectTab(GameObject tab)
         {
-            presentationTab.SetActive(tab == presentationTab);
-            textTab.SetActive(tab == textTab);
-            otherTab.SetActive(tab == otherTab);
-            creditsTab.SetActive(tab == creditsTab);
-            presentationTabButton.SetSelected(tab == presentationTab);
-            textTabButton.SetSelected(tab == textTab);
-            otherTabButton.SetSelected(tab == otherTab);
-            creditsTabButton.SetSelected(tab == creditsTab);
+            SetTab(presentationTab, presentationTabButton, tab);
+            SetTab(textTab, textTabButton, tab);
+            SetTab(otherTab, otherTabButton, tab);
+            SetTab(creditsTab, creditsTabButton, tab);
+        }
+
+        private static void SetTab(GameObject tab, ButtonUI button, GameObject selected)
+        {
+            bool isSelected = tab != null && tab == selected;
+            if (tab != null)
+            {
+                tab.SetActive(isSelected);
+            }
+            if (button != null)
+            {
+                button.SetSelected(isSelected);
+            }
         }
     }
 }

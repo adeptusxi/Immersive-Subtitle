@@ -9,6 +9,7 @@ namespace ImmersiveSubtitles.Settings
     public sealed class MultipleChoiceUI : MonoBehaviour
     {
         [SerializeField] private ButtonUI[] options;
+        [SerializeField] private int[] values;
 
         public IReadOnlyList<ButtonUI> Options => options;
 
@@ -37,7 +38,7 @@ namespace ImmersiveSubtitles.Settings
 
         private void Select(int index)
         {
-            setter(SubtitleRuntime.Preferences.Current, index);
+            setter(SubtitleRuntime.Preferences.Current, ValueAt(index));
             SubtitleRuntime.Preferences.NotifyChanged();
         }
 
@@ -46,8 +47,13 @@ namespace ImmersiveSubtitles.Settings
             int selected = getter(SubtitleRuntime.Preferences.Current);
             for (int i = 0; i < options.Length; i++)
             {
-                options[i].SetSelected(i == selected);
+                options[i].SetSelected(ValueAt(i) == selected);
             }
+        }
+
+        private int ValueAt(int index)
+        {
+            return values != null && values.Length == options.Length ? values[index] : index;
         }
     }
 }
