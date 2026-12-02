@@ -1,4 +1,5 @@
 using ImmersiveSubtitles.Core;
+using ImmersiveSubtitles.Speech;
 using UnityEngine;
 
 namespace ImmersiveSubtitles.Presentation
@@ -9,6 +10,7 @@ namespace ImmersiveSubtitles.Presentation
         [SerializeField] private float fovMarginDegrees = 3f;
 
         private bool wasActive;
+        private bool paused;
 
         protected abstract SpeechCueMode Mode { get; }
 
@@ -39,7 +41,17 @@ namespace ImmersiveSubtitles.Presentation
 
         private void LateUpdate()
         {
-            if (IsActive)
+            bool nowPaused = NarrativeClock.Instance.IsPaused;
+            if (nowPaused != paused)
+            {
+                paused = nowPaused;
+                if (paused && wasActive)
+                {
+                    HideCue();
+                }
+            }
+
+            if (IsActive && !paused)
             {
                 UpdateCue();
             }

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using ImmersiveSubtitles.Core;
+using ImmersiveSubtitles.Speech;
 using UnityEngine;
 
 namespace ImmersiveSubtitles.Presentation
@@ -38,6 +39,11 @@ namespace ImmersiveSubtitles.Presentation
 
         private void OnDisable()
         {
+            HideAll();
+        }
+
+        private void HideAll()
+        {
             foreach (DockedIndicator item in items.Values)
             {
                 item.gameObject.SetActive(false);
@@ -51,6 +57,12 @@ namespace ImmersiveSubtitles.Presentation
         {
             if (Player.Instance == null)
             {
+                return;
+            }
+
+            if (NarrativeClock.Instance.IsPaused)
+            {
+                HideAll();
                 return;
             }
 
