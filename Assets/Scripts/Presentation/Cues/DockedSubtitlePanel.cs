@@ -21,6 +21,7 @@ namespace ImmersiveSubtitles.Presentation
         private SpeakerProfile speaker;
         private float authoredFontSize;
         private Vector3 emScale;
+        private Color backgroundColor;
         private bool flipped;
 
         private const float flipThreshold = 0.1f; // near vertical directions keep their last side so the panel doesn't flicker
@@ -41,12 +42,13 @@ namespace ImmersiveSubtitles.Presentation
         public void ApplyStyle(TextStylePreferences style)
         {
             SubtitleStyler.Apply(style, text, null, background, null);
-            block.Rebuild(true);
+            backgroundColor = style.backgroundColor;
+            block.Rebuild(true, backgroundColor);
         }
 
         public void SetLines(IReadOnlyList<SegmentInstance> visible)
         {
-            block.SetLines(visible, covers, true);
+            block.SetLines(visible, covers, true, backgroundColor);
         }
 
         public void UpdatePanel(SubtitlePreferences preferences, double now, Transform head)

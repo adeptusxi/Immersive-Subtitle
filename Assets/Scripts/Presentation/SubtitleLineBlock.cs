@@ -36,7 +36,7 @@ namespace ImmersiveSubtitles.Presentation
             }
         }
 
-        public void SetLines(IReadOnlyList<SegmentInstance> visible, Predicate<SpeakerProfile> covers, bool colorTextBySpeaker)
+        public void SetLines(IReadOnlyList<SegmentInstance> visible, Predicate<SpeakerProfile> covers, bool colorTextBySpeaker, Color background)
         {
             int count = 0;
             bool same = true;
@@ -65,10 +65,10 @@ namespace ImmersiveSubtitles.Presentation
                 }
             }
 
-            Rebuild(colorTextBySpeaker);
+            Rebuild(colorTextBySpeaker, background);
         }
 
-        public void Rebuild(bool colorTextBySpeaker)
+        public void Rebuild(bool colorTextBySpeaker, Color background)
         {
             builder.Clear();
             bodyStartIdx = 0;
@@ -81,7 +81,7 @@ namespace ImmersiveSubtitles.Presentation
                     builder.Append('\n');
                 }
 
-                string speakerColor = ColorUtility.ToHtmlStringRGBA(segment.speaker.color);
+                string speakerColor = ColorUtility.ToHtmlStringRGBA(segment.speaker.TextColorOn(background));
                 if (showNames)
                 {
                     builder.Append("<color=#").Append(speakerColor).Append('>').Append(segment.speaker.displayName).Append(":</color> ");

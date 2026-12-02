@@ -98,9 +98,12 @@ namespace ImmersiveSubtitles.Presentation
             plate.a = authoredNameBackgroundColor.a * style.backgroundOpacity;
             nameBackground.color = plate;
 
-            if (colorBySpeaker)
+            nameText.color = colorBySpeaker ? tintedNameTextColor : speaker.TextColorOn(authoredNameBackgroundColor);
+
+            // bubble fill is authored, so check it instead of the preference background
+            if (style.colorTextBySpeaker)
             {
-                nameText.color = tintedNameTextColor;
+                body.color = speaker.TextColorOn(graphic.color);
             }
         }
     }

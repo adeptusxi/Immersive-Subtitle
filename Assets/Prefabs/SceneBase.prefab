@@ -1671,6 +1671,7 @@ MonoBehaviour:
   canvasRoot: {fileID: 7853568942260444534}
   scrollRect: {fileID: 1001238793000624399}
   text: {fileID: 343574893167004773}
+  background: {fileID: 0}
 --- !u!1 &4883308760226020426
 GameObject:
   m_ObjectHideFlags: 0
@@ -1722,7 +1723,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Meta.XR.BuildingBlocks::Meta.XR.BuildingBlocks.BuildingBlock
   blockId: e47682b9-c270-40b1-b16d-90b627a5ce1b
-  instanceId: 24942fd5-0422-4f92-ab62-6c6020314686
+  instanceId: c7062161-bebd-442b-8244-239036d81d99
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -4732,7 +4733,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2205990593863994875, guid: b099210cdb0fe4bb5ba3b583d21f8bdc, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.21
+      value: 1.71
       objectReference: {fileID: 0}
     - target: {fileID: 2205990593863994875, guid: b099210cdb0fe4bb5ba3b583d21f8bdc, type: 3}
       propertyPath: m_LocalRotation.w
@@ -7197,7 +7198,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2602187537601061143, guid: b8ee6dc73ac8d40b388e4085e113ff27, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.21
+      value: 1.71
       objectReference: {fileID: 0}
     - target: {fileID: 2602187537601061143, guid: b8ee6dc73ac8d40b388e4085e113ff27, type: 3}
       propertyPath: m_LocalRotation.w

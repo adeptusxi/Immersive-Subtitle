@@ -15,6 +15,7 @@ MonoBehaviour:
   id: alien3
   displayName: Roman
   color: {r: 0.90588236, g: 0.5839502, b: 0.28627458, a: 1}
+  darkColor: {r: 0.5943396, g: 0.2858849, b: 0, a: 1}
   speechRate: 0.8
   voice: {fileID: 11400000, guid: 34766155dc4644f689f8c39cafca822b, type: 2}
   icon: {fileID: 21300000, guid: 3bb16de7a9e324537a18b04479ab036a, type: 3}

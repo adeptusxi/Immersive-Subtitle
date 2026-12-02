@@ -17,6 +17,7 @@ namespace ImmersiveSubtitles.Transcript
         [SerializeField] private GameObject canvasRoot;
         [SerializeField] private ScrollRect scrollRect;
         [SerializeField] private TMP_Text text;
+        [SerializeField, Tooltip("panel background, for picking speaker name colours")] private Graphic background;
 
         private readonly StringBuilder builder = new();
         private TranscriptLog log;
@@ -113,7 +114,7 @@ namespace ImmersiveSubtitles.Transcript
             }
 
             builder.Append("<color=#")
-                .Append(ColorUtility.ToHtmlStringRGB(entry.speaker.color))
+                .Append(ColorUtility.ToHtmlStringRGB(entry.speaker.TextColorOn(background.color)))
                 .Append('>')
                 .Append(entry.speaker.displayName)
                 .Append("</color>\n")

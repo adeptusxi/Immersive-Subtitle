@@ -12,12 +12,12 @@ namespace ImmersiveSubtitles.Presentation
         {
             TMP_FontAsset font = style.font != null ? style.font : TMP_Settings.defaultFontAsset;
             body.font = font;
-            body.color = style.colorTextBySpeaker && speaker != null ? speaker.color : style.textColor;
+            body.color = style.colorTextBySpeaker && speaker != null ? speaker.TextColorOn(style.backgroundColor) : style.textColor;
 
             if (name != null)
             {
                 name.font = font;
-                name.color = speaker != null ? speaker.color : style.textColor;
+                name.color = speaker != null ? speaker.TextColorOn(style.backgroundColor) : style.textColor;
             }
 
             if (background != null) 

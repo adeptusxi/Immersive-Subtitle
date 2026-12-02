@@ -35,7 +35,7 @@ namespace ImmersiveSubtitles.Presentation
         protected override void ApplyPreferences(SubtitlePreferences preferences)
         {
             SubtitleStyler.Apply(preferences.text, text, null, background, null);
-            block.Rebuild(preferences.text.colorTextBySpeaker);
+            block.Rebuild(preferences.text.colorTextBySpeaker, preferences.text.backgroundColor);
         }
 
         protected override void UpdateCue()
@@ -54,7 +54,7 @@ namespace ImmersiveSubtitles.Presentation
                 }
             }
 
-            block.SetLines(visible, isOutOfView, preferences.text.colorTextBySpeaker);
+            block.SetLines(visible, isOutOfView, preferences.text.colorTextBySpeaker, preferences.text.backgroundColor);
 
             if (block.HasLines != root.activeSelf)
             {

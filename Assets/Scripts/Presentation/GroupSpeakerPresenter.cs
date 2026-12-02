@@ -29,14 +29,15 @@ namespace ImmersiveSubtitles.Presentation
 
         protected override void Sync(IReadOnlyList<SegmentInstance> visible)
         {
-            block.SetLines(visible, Covers, TextStyle(SubtitleRuntime.Preferences.Current).colorTextBySpeaker);
+            TextStylePreferences style = TextStyle(SubtitleRuntime.Preferences.Current);
+            block.SetLines(visible, Covers, style.colorTextBySpeaker, style.backgroundColor);
         }
 
         protected override void ApplyStyle(SubtitlePreferences preferences)
         {
             TextStylePreferences style = TextStyle(preferences);
             SubtitleStyler.Apply(style, text, null, Background, null);
-            block.Rebuild(style.colorTextBySpeaker);
+            block.Rebuild(style.colorTextBySpeaker, style.backgroundColor);
         }
 
         protected override void UpdateReveal(double now)
