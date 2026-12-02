@@ -812,7 +812,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ImmersiveSubtitles.Presentation.SpeechBubble
   body: {fileID: 2501712789781226315}
-  maxTextWidth: 8000
+  maxLineEms: 12
   padding: {x: 40, y: 40}
   ellipseFit: 1.77
   minSize: {x: 0, y: 0}
@@ -2112,7 +2112,7 @@ MonoBehaviour:
     font: {fileID: 0}
     overrideSizeDegrees: 0
     sizeDegrees: 1.2
-    overrideTextColor: 1
+    overrideTextColor: 0
     textColor: {r: 0, g: 0, b: 0, a: 1}
     overrideColorTextBySpeaker: 0
     colorTextBySpeaker: 0

@@ -91,6 +91,9 @@ namespace ImmersiveSubtitles.Presentation
                 nameBackgroundCached = true;
             }
 
+            Color fill = style.backgroundColor;
+            fill.a = graphic.color.a;
+            graphic.color = fill;
             graphic.Opacity = style.backgroundOpacity;
             graphic.OutlineOverride = colorBySpeaker ? (Color?)speaker.color : null;
 
