@@ -982,7 +982,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 1.407}
-  m_SizeDelta: {x: 900, y: 1033.04}
+  m_SizeDelta: {x: 900, y: 0}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!223 &8770056431374281595
 Canvas:
@@ -1415,10 +1415,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 8478174249938973920}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 450, y: -516.52}
-  m_SizeDelta: {x: 800, y: 933.04}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6853726154051221574
 CanvasRenderer:
@@ -1647,15 +1647,15 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4708086927996180600}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.32456127, z: -0, w: 0.94586474}
-  m_LocalPosition: {x: -3.004, y: 0, z: 1.529}
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -3.13}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4575723889013424509}
   - {fileID: 865757698063934552}
   m_Father: {fileID: 2375738786542405777}
-  m_LocalEulerAnglesHint: {x: 0, y: -37.878, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!114 &923142176525462930
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1671,7 +1671,7 @@ MonoBehaviour:
   canvasRoot: {fileID: 7853568942260444534}
   scrollRect: {fileID: 1001238793000624399}
   text: {fileID: 343574893167004773}
-  background: {fileID: 0}
+  background: {fileID: 2353244157228519805}
 --- !u!1 &4883308760226020426
 GameObject:
   m_ObjectHideFlags: 0
@@ -1723,7 +1723,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Meta.XR.BuildingBlocks::Meta.XR.BuildingBlocks.BuildingBlock
   blockId: e47682b9-c270-40b1-b16d-90b627a5ce1b
-  instanceId: c7062161-bebd-442b-8244-239036d81d99
+  instanceId: 870325f2-50c5-4820-b567-3bb6e6a03041
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -2253,7 +2253,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &5325098260113422596
 Transform:
   m_ObjectHideFlags: 0

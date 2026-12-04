@@ -20,7 +20,9 @@ VAR saw_spaceship = false
 
 === main ===
 
-Hi! #speaker:Alien2
+Hi! #speaker:Alien2 #linger:1
+
+~wait_seconds(1)
 
 We heard your call. #speaker:Alien4
 
@@ -136,6 +138,8 @@ Is that it up there? #speaker:Alien4 #async
     
 === outro ===
 
+Woooo! #speaker:Alien2
+
 ~ event("aliens_dance")
 
 ~ wait_seconds(2)
@@ -148,23 +152,23 @@ See you around! #speaker:Alien3 #async
 
 === emotions_demo ===
 
-how is everyone feeling today? #speaker:alien1
+how is everyone feeling today? #speaker:alien1 #linger:0.5
 
-~ wait_seconds(0.5)
+~ wait_seconds(1.5)
 
-i'm feeling <joy>so happy</joy> today! #speaker:alien2
+i'm feeling <joy>so happy</joy> today! #speaker:alien2 #linger:3
 
-~ wait_seconds(0.5)
+~ wait_seconds(3.5)
 
-i'm feeling <sadness>a little sad</sadness> #speaker:alien3
+i'm feeling <sadness>a little sad</sadness> #speaker:alien3 #linger:3
 
-~ wait_seconds(0.5)
+~ wait_seconds(3.5)
 
-i'm feeling <anger>really angry</anger> #speaker:alien4
+i'm feeling <anger>really angry</anger> #speaker:alien4 #linger:3
 
-~ wait_seconds(0.5)
+~ wait_seconds(3.5)
 
-and i'm feeling <fear>very scared</fear> #speaker:alien5
+and i'm feeling <fear>very scared</fear> #speaker:alien5 #linger:3
 
 -> intro
 

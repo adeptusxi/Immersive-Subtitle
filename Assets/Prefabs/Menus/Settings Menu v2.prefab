@@ -9188,9 +9188,9 @@ MonoBehaviour:
     text:
       font: {fileID: 11400000, guid: 9e60dd95bacfe4bf481c9a3afc90cd40, type: 2}
       sizeDegrees: 1.2
-      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textColor: {r: 0, g: 0, b: 0, a: 1}
       colorTextBySpeaker: 0
-      backgroundColor: {r: 0, g: 0, b: 0, a: 1}
+      backgroundColor: {r: 1, g: 1, b: 1, a: 1}
       backgroundOpacity: 0.8
   resetButton: {fileID: 0}
   closeButton: {fileID: 3409665820282020743}
