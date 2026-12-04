@@ -206,6 +206,7 @@ namespace ImmersiveSubtitles.Narrative
                 delaySeconds = line.delaySeconds ?? 0,
                 volume = line.volume,
                 textSize = line.textSize,
+                lingerSeconds = line.lingerSeconds,
             };
             
             SegmentPlayback playback = null;

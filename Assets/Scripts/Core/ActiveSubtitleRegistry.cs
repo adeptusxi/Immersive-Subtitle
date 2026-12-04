@@ -7,7 +7,7 @@ namespace ImmersiveSubtitles.Core
     public sealed class ActiveSubtitleRegistry
     {
         private readonly List<SegmentInstance> visible = new();
-        private readonly HashSet<SegmentInstance> held = new(); // finished segments that are staying during a gap because of keepTextDuringGaps
+        private readonly HashSet<SegmentInstance> held = new(); // finished segments that are staying because of keepTextDuringGaps or #linger
 
         public IReadOnlyList<SegmentInstance> Visible => visible;
         public double Now { get; private set; } // time of last Tick
@@ -31,7 +31,7 @@ namespace ImmersiveSubtitles.Core
                 return;
             }
 
-            if (reason == SegmentEndReason.Finished && KeepTextDuringGaps)
+            if (reason == SegmentEndReason.Finished && HoldEnd(segment) > segment.startedAt + segment.plannedDuration)
             {
                 held.Add(segment);
                 return;
@@ -50,14 +50,7 @@ namespace ImmersiveSubtitles.Core
                 return;
             }
 
-            int removed = visible.RemoveAll(segment => held.Contains(segment) && now >= segment.startedAt + segment.plannedDuration + segment.plannedGap);
-            if (removed == 0)
-            {
-                return;
-            }
-
-            held.RemoveWhere(segment => !visible.Contains(segment));
-            Changed?.Invoke();
+            RemoveExpired();
         }
 
         public void HandlePreferencesChanged()
@@ -67,9 +60,25 @@ namespace ImmersiveSubtitles.Core
                 return;
             }
 
-            visible.RemoveAll(held.Contains);
-            held.Clear();
+            RemoveExpired();
+        }
+
+        private void RemoveExpired()
+        {
+            int removed = visible.RemoveAll(segment => held.Contains(segment) && Now >= HoldEnd(segment));
+            if (removed == 0)
+            {
+                return;
+            }
+
+            held.RemoveWhere(segment => !visible.Contains(segment));
             Changed?.Invoke();
+        }
+
+        private static double HoldEnd(SegmentInstance segment)
+        {
+            double hold = Math.Max(KeepTextDuringGaps ? segment.plannedGap : 0, segment.lingerSeconds);
+            return segment.startedAt + segment.plannedDuration + hold;
         }
     }
 }

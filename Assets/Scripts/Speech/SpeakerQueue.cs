@@ -160,6 +160,7 @@ namespace ImmersiveSubtitles.Speech
                         startedAt = entry.startAt,
                         volume = entry.request.volume,
                         textSize = entry.request.textSize,
+                        lingerSeconds = entry.request.lingerSeconds,
                     };
                     SegmentStarted?.Invoke(entry.playback.Instance);
                     SubtitleBus.RaiseSegmentStarted(entry.playback.Instance);

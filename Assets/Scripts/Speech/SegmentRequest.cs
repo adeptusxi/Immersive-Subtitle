@@ -10,5 +10,6 @@ namespace ImmersiveSubtitles.Speech
         public double delaySeconds;
         public double volume = 1;
         public double textSize = 1;
+        public double lingerSeconds;
     }
 }

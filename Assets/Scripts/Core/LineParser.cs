@@ -151,6 +151,15 @@ namespace ImmersiveSubtitles.Core
                         line.warnings.Add($"tag '#{tag}' needs a non-negative number of seconds");
                     break;
 
+                case "linger":
+                    if (value != null
+                        && double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out double linger)
+                        && linger >= 0 && !double.IsInfinity(linger))
+                        line.lingerSeconds = linger;
+                    else
+                        line.warnings.Add($"tag '#{tag}' needs a non-negative number of seconds");
+                    break;
+
                 case "volume":
                     if (value != null
                         && double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out double volume)

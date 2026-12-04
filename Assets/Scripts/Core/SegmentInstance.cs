@@ -14,5 +14,6 @@ namespace ImmersiveSubtitles.Core
         public double startedAt; // in narrative time
         public double volume = 1; // multiplier on Voice volume
         public double textSize = 1; // multiplier on subtitle font size
+        public double lingerSeconds; // extra visible time after the segment ends
     }
 }

@@ -12,6 +12,7 @@ namespace ImmersiveSubtitles.Core
         public bool newTurn;
         public double volume = 1; // multiplier on Voice volume 
         public double textSize = 1; // multiplier on subtitle font size
+        public double lingerSeconds; // extra visible time after the segment ends
         public List<string> warnings = new(); // unknown/malformed tags
     }
 }
